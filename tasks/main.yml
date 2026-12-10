@@ -37,6 +37,20 @@
     group: qbittorrent
     mode: "0700"
 
+- name: Generate the PBKDF2 hash of the admin password.
+  ansible.builtin.command:
+    cmd: >-
+      python3 -c "import base64, hashlib, os, sys;
+      salt = os.urandom(16);
+      key = hashlib.pbkdf2_hmac('sha512', sys.stdin.buffer.read(), salt, 100000);
+      print(base64.b64encode(salt).decode() + ':' + base64.b64encode(key).decode())"
+    stdin: "{{ qbittorrent_admin_password }}"
+    stdin_add_newline: false
+  register: qbittorrent_admin_password_hash
+  changed_when: false
+  no_log: true
+  when: qbittorrent_admin_password | length > 0
+
 # Only written on first install: qBittorrent rewrites this file itself when it stops.
 - name: Copy the initial qBittorrent configuration in place.
   ansible.builtin.template:

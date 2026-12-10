@@ -3,8 +3,7 @@
   hosts: all
 
   vars:
-    # Hash of the test password "molecule-test-password".
-    qbittorrent_admin_password_hash: "OWU1YWZjYjVlNTU2MjVjZQ==:1G/kFm46+qqqLEmhCqydlsz1VGkbe45iu0MzxDMR5aA1fXS4/7q0KqA5VFqzhaDJ+K2caznUuZ4eU1QbMJxr1A=="
+    qbittorrent_admin_password: "molecule-test-password"
 
   pre_tasks:
     - name: Update apt cache.
