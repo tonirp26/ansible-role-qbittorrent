@@ -1,0 +1,46 @@
+---
+- name: Create qBittorrent system user.
+  ansible.builtin.user:
+    name: qbittorrent
+    home: /var/lib/qbittorrent
+    create_home: true
+    system: true
+
+- name: Ensure qBittorrent data directory exists.
+  ansible.builtin.file:
+    path: /var/lib/qbittorrent
+    state: directory
+    owner: qbittorrent
+    group: qbittorrent
+    mode: "0775"
+
+- name: Ensure qBittorrent installation directory is present.
+  ansible.builtin.file:
+    path: "{{ qbittorrent_repository_path }}"
+    state: directory
+    owner: qbittorrent
+    group: qbittorrent
+    mode: "0755"
+
+- name: Download qBittorrent nox prebuilt release.
+  ansible.builtin.get_url:
+    url: "https://github.com/userdocs/qbittorrent-nox-static/releases/download/release-{{ qbittorrent_version }}_v{{ qbittorrent_libtorrent_version }}/x86_64-qbittorrent-nox"
+    dest: "{{ qbittorrent_repository_path }}"
+    mode: '0644'
+
+- name: Copy the systemd qBittorrent configuration template in place.
+  ansible.builtin.template:
+    src: "{{ qbittorrent_systemd_template }}"
+    dest: /etc/systemd/system/qbittorrent.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - Reload systemd
+    - Restart qBittorrent
+
+- name: Ensure qBittorrent is running and enabled on boot.
+  ansible.builtin.systemd_service:
+    name: qBittorrent
+    state: started
+    enabled: true
