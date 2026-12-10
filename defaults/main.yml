@@ -3,8 +3,14 @@
 qbittorrent_repository_path: "/opt/qbittorrent/qbittorrent-nox"
 qbittorrent_version: "5.3.1"
 qbittorrent_libtorrent_version: "2.1.3"
-qbittorrent_systemd_template: qbittorrent.service.j2
+qbittorrent_systemd_template: qbittorrent-nox.service.j2
 
-# Variable that set the admin username and password.
+# Variables that set the admin username and password.
+# The password is given as its PBKDF2 hash ("salt:hash" in base64), never in plain text. Generate it with:
+#   SALT=$(openssl rand -hex 8); PASS='your-password'
+#   echo "$(printf '%s' "$SALT" | base64 -w0):$(openssl kdf -keylen 64 -kdfopt digest:SHA512 \
+#     -kdfopt pass:"$PASS" -kdfopt salt:"$SALT" -kdfopt iter:100000 -binary PBKDF2 | base64 -w0)"
+# Keep it in Ansible Vault if you prefer not to commit it.
+# If left empty, qBittorrent generates a temporary password and writes it to its log.
 qbittorrent_admin_username: "admin"
-qbittorrent_admin_password: "password"
+qbittorrent_admin_password_hash: ""
