@@ -87,7 +87,7 @@
 - name: Configure Speed preferences.
   ansible.builtin.import_tasks: speed_conf.yml
 
-- name: Configure Bittorrent preferences.
+- name: Configure BitTorrent preferences.
   ansible.builtin.import_tasks: bittorrent_conf.yml
 
 - name: Configure Web UI preferences.

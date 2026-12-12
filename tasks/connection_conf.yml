@@ -10,8 +10,8 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.bittorrent_protocol != "{{ qbittorrent_protocol }}"
-    or qbittorrent_preferences.json.listen_port != "{{ qbittorrent_incoming_port }}"
+    qbittorrent_preferences.json.bittorrent_protocol != qbittorrent_protocol
+    or qbittorrent_preferences.json.listen_port != qbittorrent_incoming_port
     or qbittorrent_preferences.json.upnp
 
 - name: Set "Connection limits" preferences.
@@ -20,13 +20,13 @@
     method: POST
     body_format: form-urlencoded
     body:
-      json: '{"max_connec": "{{ qbittorrent_max_connections }}", "max_connec_per_torrent": "{{ qbittorrent_max_coneections_per_torrent }}",
+      json: '{"max_connec": "{{ qbittorrent_max_connections }}", "max_connec_per_torrent": "{{ qbittorrent_max_connections_per_torrent }}",
              "max_uploads": "{{ qbittorrent_max_upload_slots }}", "max_uploads_per_torrent": "{{ qbittorrent_max_upload_slots_per_torrent }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.max_connec != "{{ qbittorrent_max_connections }}"
-    or qbittorrent_preferences.json.max_connec_per_torrent != "{{ qbittorrent_max_coneections_per_torrent }}"
-    or qbittorrent_preferences.json.max_uploads != "{{ qbittorrent_max_upload_slots }}"
-    or qbittorrent_preferences.json.max_uploads_per_torrent != "{{ qbittorrent_max_upload_slots_per_torrent }}"
+    qbittorrent_preferences.json.max_connec != qbittorrent_max_connections
+    or qbittorrent_preferences.json.max_connec_per_torrent != qbittorrent_max_connections_per_torrent
+    or qbittorrent_preferences.json.max_uploads != qbittorrent_max_upload_slots
+    or qbittorrent_preferences.json.max_uploads_per_torrent != qbittorrent_max_upload_slots_per_torrent

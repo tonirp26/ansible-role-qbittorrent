@@ -11,17 +11,17 @@ qbittorrent_systemd_template: qbittorrent-nox.service.j2
 qbittorrent_admin_username: "admin"
 qbittorrent_admin_password: "password"
 
-# Varaibles for TRaSH configuration
-# The next variables allow to set the configurations recommended by TRaSH guides
-# BUT this not mean that by default ther are the recommended, someone of the could 
-# be but not all.
+# Variables for TRaSH configuration
+# The next variables allow you to set the configurations recommended by TRaSH guides
+# BUT this does not mean that the defaults are the recommended ones; some of them could
+# be, but not all.
 qbittorrent_incoming_port: 5000
-qbittorrent_save_path: ""
+qbittorrent_save_path: "/var/lib/qbittorrent/Downloads"
 
 # Connection settings.
 qbittorrent_protocol: 1 # TCP
 qbittorrent_max_connections: 500
-qbittorrent_max_coneections_per_torrent: 100
+qbittorrent_max_connections_per_torrent: 100
 qbittorrent_max_upload_slots: 20
 qbittorrent_max_upload_slots_per_torrent: 4
 
@@ -34,29 +34,29 @@ qbittorrent_upload_limit: 0
 
 # Alternative rate limits
 # Upload and download speed limit in KiB/s, 0 means unlimited.
-# Personal preference is set the time at night when not using.
+# Personal preference is to set the time at night when not using.
 qbittorrent_alternative_download_limit: 0
 qbittorrent_alternative_upload_limit: 0
 qbittorrent_enable_schedule_alternative_limits: false
-qbittorrent_schedule_starting_hour: 08
+qbittorrent_schedule_starting_hour: 8
 qbittorrent_schedule_starting_min: 00
 qbittorrent_schedule_ending_hour: 20
 qbittorrent_schedule_ending_min: 00
 qbittorrent__scheduler_day: 0 # Every day
 
-# Bittorrent
-# Torrenting queueing
+# BitTorrent
+# Torrent queueing
 qbittorrent_queueing_enabled: true
 qbittorrent_max_active_downloads: 3
 qbittorrent_max_active_uploads: 3
 qbittorrent_max_active_torrents: 5
 
 # WebUI
-# If qBittorrent will be used with a reverse proxi NEVER set bypass_local_auth to true.
-# Keep the whitlist as narrow as possible.
-# Is recommended not disable clickjacking protection unless qbittorrent is 
+# If qBittorrent will be used with a reverse proxy NEVER set bypass_local_auth to true.
+# Keep the whitelist as narrow as possible.
+# It is recommended not to disable clickjacking protection unless qbittorrent is 
 # integrated in a panel like homarr, heimdall, etc.
 qbittorrent_bypass_local_auth: false
-qbittorrent_enable_bypass_auth_withelist: true
-qbittorrent_bypass_auth_withelist: ""
+qbittorrent_enable_bypass_auth_whitelist: true
+qbittorrent_bypass_auth_whitelist: ""
 qbittorrent_enable_clickjacking: false

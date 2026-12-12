@@ -51,10 +51,10 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.auto_tmm_enabled
-    or qbittorrent_preferences.json.torrent_changed_tmm_enabled
-    or qbittorrent_preferences.json.category_changed_tmm_enabled
-    or qbittorrent_preferences.json.save_path != "{{ qbittorrent_save_path }}"
+    not qbittorrent_preferences.json.auto_tmm_enabled
+    or not qbittorrent_preferences.json.torrent_changed_tmm_enabled
+    or not qbittorrent_preferences.json.category_changed_tmm_enabled
+    or qbittorrent_preferences.json.save_path != qbittorrent_save_path
 
 - name: Set "Exclude file names" preferences.
   ansible.builtin.uri:

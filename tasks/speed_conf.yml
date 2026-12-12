@@ -11,8 +11,8 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.dl_limit != "{{ qbittorrent_download_limit }}"
-    or qbittorrent_preferences.json.up_limit != "{{ qbittorrent_upload_limit }}"
+    qbittorrent_preferences.json.dl_limit != qbittorrent_download_limit
+    or qbittorrent_preferences.json.up_limit != qbittorrent_upload_limit
 
 - name: Set "Alternative rate limits" preferences.
   ansible.builtin.uri:
@@ -28,14 +28,14 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.alt_dl_limit != "{{ qbittorrent_alternative_download_limit }}"
-    or qbittorrent_preferences.json.alt_up_limit != "{{ qbittorrent_alternative_upload_limit }}"
-    or qbittorrent_preferences.json.scheduler_enabled != "{{ qbittorrent_enable_schedule_alternative_limits }}"
-    or qbittorrent_preferences.json.schedule_from_hour != "{{ qbittorrent_schedule_starting_hour }}"
-    or qbittorrent_preferences.json.schedule_from_min != "{{ qbittorrent_schedule_starting_min }}"
-    or qbittorrent_preferences.json.schedule_to_hour != "{{ qbittorrent_schedule_ending_hour }}"
-    or qbittorrent_preferences.json.schedule_to_min != "{{ qbittorrent_schedule_ending_min }}"
-    or qbittorrent_preferences.json.scheduler_days != "{{ qbittorrent__scheduler_day }}"
+    qbittorrent_preferences.json.alt_dl_limit != qbittorrent_alternative_download_limit
+    or qbittorrent_preferences.json.alt_up_limit != qbittorrent_alternative_upload_limit
+    or qbittorrent_preferences.json.scheduler_enabled != qbittorrent_enable_schedule_alternative_limits
+    or qbittorrent_preferences.json.schedule_from_hour != qbittorrent_schedule_starting_hour
+    or qbittorrent_preferences.json.schedule_from_min != qbittorrent_schedule_starting_min
+    or qbittorrent_preferences.json.schedule_to_hour != qbittorrent_schedule_ending_hour
+    or qbittorrent_preferences.json.schedule_to_min != qbittorrent_schedule_ending_min
+    or qbittorrent_preferences.json.scheduler_days != qbittorrent__scheduler_day
 
 - name: Set "Rate limits settings" preferences.
   ansible.builtin.uri:
@@ -48,6 +48,6 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.limit_utp_rate
+    not qbittorrent_preferences.json.limit_utp_rate
     or qbittorrent_preferences.json.limit_tcp_overhead
-    or qbittorrent_preferences.json.limit_lan_peers
+    or not qbittorrent_preferences.json.limit_lan_peers

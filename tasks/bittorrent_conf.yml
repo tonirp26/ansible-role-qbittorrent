@@ -10,9 +10,9 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.dht
-    or qbittorrent_preferences.json.pex
-    or qbittorrent_preferences.json.lsd
+    not qbittorrent_preferences.json.dht
+    or not qbittorrent_preferences.json.pex
+    or not qbittorrent_preferences.json.lsd
     or qbittorrent_preferences.json.encryption != 0
     or qbittorrent_preferences.json.anonymous_mode
 
@@ -28,7 +28,7 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.queueing_enabled != "{{ qbittorrent_queueing_enabled }}"
-    or qbittorrent_preferences.json.max_active_downloads != "{{ qbittorrent_max_active_downloads }}"
-    or qbittorrent_preferences.json.max_active_uploads != "{{ qbittorrent_max_active_uploads }}"
-    or qbittorrent_preferences.json.max_active_torrents != "{{ qbittorrent_max_active_torrents }}"
+    qbittorrent_preferences.json.queueing_enabled != qbittorrent_queueing_enabled
+    or qbittorrent_preferences.json.max_active_downloads != qbittorrent_max_active_downloads
+    or qbittorrent_preferences.json.max_active_uploads != qbittorrent_max_active_uploads
+    or qbittorrent_preferences.json.max_active_torrents != qbittorrent_max_active_torrents

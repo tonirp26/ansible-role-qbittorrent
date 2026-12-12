@@ -6,15 +6,15 @@
     body_format: form-urlencoded
     body:
       json: '{"bypass_local_auth": "{{ qbittorrent_bypass_local_auth }}",
-             "bypass_auth_subnet_whitelist_enabled": "{{ qbittorrent_enable_bypass_auth_withelist }}",
-             "bypass_auth_subnet_whitelist": "{{ qbittorrent_bypass_auth_withelist }}"}'
+             "bypass_auth_subnet_whitelist_enabled": "{{ qbittorrent_enable_bypass_auth_whitelist }}",
+             "bypass_auth_subnet_whitelist": "{{ qbittorrent_bypass_auth_whitelist }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.bypass_local_auth != "{{ qbittorrent_bypass_local_auth }}"
-    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist_enabled != "{{ qbittorrent_enable_bypass_auth_withelist }}"
-    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist != "{{ qbittorrent_bypass_auth_withelist }}"
+    qbittorrent_preferences.json.bypass_local_auth != qbittorrent_bypass_local_auth
+    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist_enabled != qbittorrent_enable_bypass_auth_whitelist
+    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist != qbittorrent_bypass_auth_whitelist
 
 - name: Set "Security" preferences.
   ansible.builtin.uri:
@@ -27,4 +27,4 @@
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
   when: >-
-    qbittorrent_preferences.json.web_ui_clickjacking_protection_enabled != "{{ qbittorrent_enable_clickjacking }}"
+    qbittorrent_preferences.json.web_ui_clickjacking_protection_enabled != qbittorrent_enable_clickjacking
