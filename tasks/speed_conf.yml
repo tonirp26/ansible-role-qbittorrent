@@ -1,0 +1,53 @@
+---
+# 750
+- name: Set "Global rate limits" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"dl_limit": "{{ qbittorrent_download_limit }}", "up_limit": "{{ qbittorrent_upload_limit }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.dl_limit != "{{ qbittorrent_download_limit }}"
+    or qbittorrent_preferences.json.up_limit != "{{ qbittorrent_upload_limit }}"
+
+- name: Set "Alternative rate limits" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"alt_dl_limit": "{{ qbittorrent_alternative_download_limit }}", "alt_up_limit": "{{ qbittorrent_alternative_upload_limit }}",
+             "scheduler_enabled": "{{ qbittorrent_enable_schedule_alternative_limits }}", "schedule_from_hour": "{{ qbittorrent_schedule_starting_hour }}", 
+             "schedule_from_min": "{{ qbittorrent_schedule_starting_min }}", "schedule_to_hour": "{{ qbittorrent_schedule_ending_hour }}", 
+             "schedule_to_min": "{{ qbittorrent_schedule_ending_min }}", "scheduler_days": "{{ qbittorrent__scheduler_day }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.alt_dl_limit != "{{ qbittorrent_alternative_download_limit }}"
+    or qbittorrent_preferences.json.alt_up_limit != "{{ qbittorrent_alternative_upload_limit }}"
+    or qbittorrent_preferences.json.scheduler_enabled != "{{ qbittorrent_enable_schedule_alternative_limits }}"
+    or qbittorrent_preferences.json.schedule_from_hour != "{{ qbittorrent_schedule_starting_hour }}"
+    or qbittorrent_preferences.json.schedule_from_min != "{{ qbittorrent_schedule_starting_min }}"
+    or qbittorrent_preferences.json.schedule_to_hour != "{{ qbittorrent_schedule_ending_hour }}"
+    or qbittorrent_preferences.json.schedule_to_min != "{{ qbittorrent_schedule_ending_min }}"
+    or qbittorrent_preferences.json.scheduler_days != "{{ qbittorrent__scheduler_day }}"
+
+- name: Set "Rate limits settings" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"limit_utp_rate": true, "limit_tcp_overhead": false, "limit_lan_peers": true}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.limit_utp_rate
+    or qbittorrent_preferences.json.limit_tcp_overhead
+    or qbittorrent_preferences.json.limit_lan_peers

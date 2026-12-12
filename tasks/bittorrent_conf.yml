@@ -1,0 +1,34 @@
+---
+- name: Set "Privacy" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"dht": true, "pex": true, "lsd": true, "encryption": 0,"anonymous_mode": false}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.dht
+    or qbittorrent_preferences.json.pex
+    or qbittorrent_preferences.json.lsd
+    or qbittorrent_preferences.json.encryption != 0
+    or qbittorrent_preferences.json.anonymous_mode
+
+- name: Set "Torrent queueing" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"queueing_enabled": "{{ qbittorrent_queueing_enabled }}", "max_active_downloads": "{{ qbittorrent_max_active_downloads }}",
+             "max_active_uploads": "{{ qbittorrent_max_active_uploads }}", "max_active_torrents": "{{ qbittorrent_max_active_torrents }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.queueing_enabled != "{{ qbittorrent_queueing_enabled }}"
+    or qbittorrent_preferences.json.max_active_downloads != "{{ qbittorrent_max_active_downloads }}"
+    or qbittorrent_preferences.json.max_active_uploads != "{{ qbittorrent_max_active_uploads }}"
+    or qbittorrent_preferences.json.max_active_torrents != "{{ qbittorrent_max_active_torrents }}"

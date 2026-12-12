@@ -1,0 +1,30 @@
+---
+- name: Set "Authentication" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"bypass_local_auth": "{{ qbittorrent_bypass_local_auth }}",
+             "bypass_auth_subnet_whitelist_enabled": "{{ qbittorrent_enable_bypass_auth_withelist }}",
+             "bypass_auth_subnet_whitelist": "{{ qbittorrent_bypass_auth_withelist }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.bypass_local_auth != "{{ qbittorrent_bypass_local_auth }}"
+    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist_enabled != "{{ qbittorrent_enable_bypass_auth_withelist }}"
+    or qbittorrent_preferences.json.bypass_auth_subnet_whitelist != "{{ qbittorrent_bypass_auth_withelist }}"
+
+- name: Set "Security" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"web_ui_clickjacking_protection_enabled": "{{ qbittorrent_enable_clickjacking }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.web_ui_clickjacking_protection_enabled != "{{ qbittorrent_enable_clickjacking }}"

@@ -9,4 +9,54 @@ qbittorrent_systemd_template: qbittorrent-nox.service.j2
 # The password is given in plain text; the role generates its PBKDF2 hash.
 # If left empty, qBittorrent generates a temporary password and writes it to its log.
 qbittorrent_admin_username: "admin"
-qbittorrent_admin_password: ""
+qbittorrent_admin_password: "password"
+
+# Varaibles for TRaSH configuration
+# The next variables allow to set the configurations recommended by TRaSH guides
+# BUT this not mean that by default ther are the recommended, someone of the could 
+# be but not all.
+qbittorrent_incoming_port: 5000
+qbittorrent_save_path: ""
+
+# Connection settings.
+qbittorrent_protocol: 1 # TCP
+qbittorrent_max_connections: 500
+qbittorrent_max_coneections_per_torrent: 100
+qbittorrent_max_upload_slots: 20
+qbittorrent_max_upload_slots_per_torrent: 4
+
+# Global rate limits
+# upload and download speed limit in KiB/s, 0 means unlimited.
+# For a home connection that you use with others, it is best practice to set the upload
+# and download rate to about 70-80% of your maximum upload and download speed.
+qbittorrent_download_limit: 0 
+qbittorrent_upload_limit: 0
+
+# Alternative rate limits
+# Upload and download speed limit in KiB/s, 0 means unlimited.
+# Personal preference is set the time at night when not using.
+qbittorrent_alternative_download_limit: 0
+qbittorrent_alternative_upload_limit: 0
+qbittorrent_enable_schedule_alternative_limits: false
+qbittorrent_schedule_starting_hour: 08
+qbittorrent_schedule_starting_min: 00
+qbittorrent_schedule_ending_hour: 20
+qbittorrent_schedule_ending_min: 00
+qbittorrent__scheduler_day: 0 # Every day
+
+# Bittorrent
+# Torrenting queueing
+qbittorrent_queueing_enabled: true
+qbittorrent_max_active_downloads: 3
+qbittorrent_max_active_uploads: 3
+qbittorrent_max_active_torrents: 5
+
+# WebUI
+# If qBittorrent will be used with a reverse proxi NEVER set bypass_local_auth to true.
+# Keep the whitlist as narrow as possible.
+# Is recommended not disable clickjacking protection unless qbittorrent is 
+# integrated in a panel like homarr, heimdall, etc.
+qbittorrent_bypass_local_auth: false
+qbittorrent_enable_bypass_auth_withelist: true
+qbittorrent_bypass_auth_withelist: ""
+qbittorrent_enable_clickjacking: false
