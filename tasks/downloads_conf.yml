@@ -39,14 +39,13 @@
     or qbittorrent_preferences.json.auto_delete_mode != 2
     or qbittorrent_preferences.json.preallocate_all
 
-
 - name: Set "Saving management" preferences.
   ansible.builtin.uri:
     url: http://127.0.0.1:8090/api/v2/app/setPreferences
     method: POST
     body_format: form-urlencoded
     body:
-      json: '{"auto_tmm_enabled": true, "torrent_changed_tmm_enabled": true, "category_changed_tmm_enabled": true, 
+      json: '{"auto_tmm_enabled": true, "torrent_changed_tmm_enabled": true, "category_changed_tmm_enabled": true,
               "save_path_changed_tmm_enabled": true,"save_path": "{{ qbittorrent_save_path }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"

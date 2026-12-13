@@ -1,4 +1,4 @@
---- 
+---
 - name: Set "Peer connection protocol" preferences.
   ansible.builtin.uri:
     url: http://127.0.0.1:8090/api/v2/app/setPreferences

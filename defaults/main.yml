@@ -32,7 +32,7 @@ qbittorrent_max_upload_slots_per_torrent: 4
 # upload and download speed limit in bytes, 0 means unlimited.
 # For a home connection that you use with others, it is best practice to set the upload
 # and download rate to about 70-80% of your maximum upload and download speed.
-qbittorrent_download_limit: 0 
+qbittorrent_download_limit: 0
 qbittorrent_upload_limit: 0
 
 # Alternative rate limits
@@ -41,10 +41,10 @@ qbittorrent_upload_limit: 0
 qbittorrent_alternative_download_limit: 0
 qbittorrent_alternative_upload_limit: 0
 qbittorrent_enable_schedule_alternative_limits: false
-qbittorrent_schedule_starting_hour: 8
-qbittorrent_schedule_starting_min: 00
-qbittorrent_schedule_ending_hour: 20
-qbittorrent_schedule_ending_min: 00
+qbittorrent_schedule_starting_hour: "08"
+qbittorrent_schedule_starting_min: "00"
+qbittorrent_schedule_ending_hour: "20"
+qbittorrent_schedule_ending_min: "00"
 qbittorrent__scheduler_day: 0 # Every day
 
 # BitTorrent
@@ -57,7 +57,7 @@ qbittorrent_max_active_torrents: 5
 # WebUI
 # If qBittorrent will be used with a reverse proxy NEVER set bypass_local_auth to true.
 # Keep the whitelist as narrow as possible.
-# It is recommended not to disable clickjacking protection unless qbittorrent is 
+# It is recommended not to disable clickjacking protection unless qbittorrent is
 # integrated in a panel like homarr, heimdall, etc.
 qbittorrent_bypass_local_auth: false
 qbittorrent_enable_bypass_auth_whitelist: true

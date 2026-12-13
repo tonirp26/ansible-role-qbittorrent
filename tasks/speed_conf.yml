@@ -21,8 +21,8 @@
     body_format: form-urlencoded
     body:
       json: '{"alt_dl_limit": "{{ qbittorrent_alternative_download_limit }}", "alt_up_limit": "{{ qbittorrent_alternative_upload_limit }}",
-             "scheduler_enabled": "{{ qbittorrent_enable_schedule_alternative_limits }}", "schedule_from_hour": "{{ qbittorrent_schedule_starting_hour }}", 
-             "schedule_from_min": "{{ qbittorrent_schedule_starting_min }}", "schedule_to_hour": "{{ qbittorrent_schedule_ending_hour }}", 
+             "scheduler_enabled": "{{ qbittorrent_enable_schedule_alternative_limits }}", "schedule_from_hour": "{{ qbittorrent_schedule_starting_hour }}",
+             "schedule_from_min": "{{ qbittorrent_schedule_starting_min }}", "schedule_to_hour": "{{ qbittorrent_schedule_ending_hour }}",
              "schedule_to_min": "{{ qbittorrent_schedule_ending_min }}", "scheduler_days": "{{ qbittorrent__scheduler_day }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
