@@ -31,10 +31,10 @@
     qbittorrent_preferences.json.alt_dl_limit != qbittorrent_alternative_download_limit
     or qbittorrent_preferences.json.alt_up_limit != qbittorrent_alternative_upload_limit
     or qbittorrent_preferences.json.scheduler_enabled != qbittorrent_enable_schedule_alternative_limits
-    or qbittorrent_preferences.json.schedule_from_hour != qbittorrent_schedule_starting_hour
-    or qbittorrent_preferences.json.schedule_from_min != qbittorrent_schedule_starting_min
-    or qbittorrent_preferences.json.schedule_to_hour != qbittorrent_schedule_ending_hour
-    or qbittorrent_preferences.json.schedule_to_min != qbittorrent_schedule_ending_min
+    or qbittorrent_preferences.json.schedule_from_hour != qbittorrent_schedule_starting_hour | int
+    or qbittorrent_preferences.json.schedule_from_min != qbittorrent_schedule_starting_min | int
+    or qbittorrent_preferences.json.schedule_to_hour != qbittorrent_schedule_ending_hour | int
+    or qbittorrent_preferences.json.schedule_to_min != qbittorrent_schedule_ending_min | int
     or qbittorrent_preferences.json.scheduler_days != qbittorrent__scheduler_day
 
 - name: Set "Rate limits settings" preferences.
