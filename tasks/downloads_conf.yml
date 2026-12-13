@@ -46,7 +46,8 @@
     method: POST
     body_format: form-urlencoded
     body:
-      json: '{"auto_tmm_enabled": true, "torrent_changed_tmm_enabled": true, "category_changed_tmm_enabled": true, "save_path": "{{ qbittorrent_save_path }}"}'
+      json: '{"auto_tmm_enabled": true, "torrent_changed_tmm_enabled": true, "category_changed_tmm_enabled": true, 
+              "save_path_changed_tmm_enabled": true,"save_path": "{{ qbittorrent_save_path }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
@@ -54,6 +55,7 @@
     not qbittorrent_preferences.json.auto_tmm_enabled
     or not qbittorrent_preferences.json.torrent_changed_tmm_enabled
     or not qbittorrent_preferences.json.category_changed_tmm_enabled
+    or not qbittorrent_preferences.json.save_path_changed_tmm_enabled
     or qbittorrent_preferences.json.save_path != qbittorrent_save_path
 
 - name: Set "Exclude file names" preferences.
