@@ -16,24 +16,24 @@ qbittorrent_admin_password: "password"
 # BUT this does not mean that the defaults are the recommended ones; some of them could
 # be, but not all.
 qbittorrent_incoming_port: 5000
-qbittorrent_save_path: "/var/lib/qbittorrent/Downloads"
+qbittorrent_save_path: "/data/torrents"
 
 # Connection settings.
 qbittorrent_protocol: 1 # TCP
 qbittorrent_max_connections: 500
 qbittorrent_max_connections_per_torrent: 100
-qbittorrent_max_upload_slots: 20
+qbittorrent_max_upload_slots: 8
 qbittorrent_max_upload_slots_per_torrent: 4
 
 # Global rate limits
-# upload and download speed limit in KiB/s, 0 means unlimited.
+# upload and download speed limit in bytes, 0 means unlimited.
 # For a home connection that you use with others, it is best practice to set the upload
 # and download rate to about 70-80% of your maximum upload and download speed.
 qbittorrent_download_limit: 0 
 qbittorrent_upload_limit: 0
 
 # Alternative rate limits
-# Upload and download speed limit in KiB/s, 0 means unlimited.
+# Upload and download speed limit in bytes, 0 means unlimited.
 # Personal preference is to set the time at night when not using.
 qbittorrent_alternative_download_limit: 0
 qbittorrent_alternative_upload_limit: 0
