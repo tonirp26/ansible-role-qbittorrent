@@ -16,6 +16,9 @@ qbittorrent_admin_password: "password"
 # BUT this does not mean that the defaults are the recommended ones; some of them could
 # be, but not all.
 qbittorrent_incoming_port: 5000
+# Set to false when something else manages the listening port, e.g. a VPN gateway
+# with a dynamic forwarded port. qbittorrent_incoming_port is then ignored.
+qbittorrent_manage_incoming_port: true
 qbittorrent_save_path: "/data/torrents"
 
 # Connection settings.

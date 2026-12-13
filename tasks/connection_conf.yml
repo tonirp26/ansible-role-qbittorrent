@@ -1,18 +1,31 @@
 --- 
+- name: Set "Peer connection protocol" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"bittorrent_protocol": "{{ qbittorrent_protocol }}", "upnp": false}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.bittorrent_protocol != qbittorrent_protocol
+    or qbittorrent_preferences.json.upnp
+
 - name: Set "Listening port" preferences.
   ansible.builtin.uri:
     url: http://127.0.0.1:8090/api/v2/app/setPreferences
     method: POST
     body_format: form-urlencoded
     body:
-      json: '{"bittorrent_protocol": "{{ qbittorrent_protocol }}", "listen_port": "{{ qbittorrent_incoming_port }}", "upnp": false}'
+      json: '{"listen_port": "{{ qbittorrent_incoming_port }}"}'
     headers:
       Cookie: "{{ qbittorrent_api_login.cookies_string }}"
   changed_when: true
-  when: >-
-    qbittorrent_preferences.json.bittorrent_protocol != qbittorrent_protocol
-    or qbittorrent_preferences.json.listen_port != qbittorrent_incoming_port
-    or qbittorrent_preferences.json.upnp
+  when:
+    - qbittorrent_manage_incoming_port | bool
+    - qbittorrent_preferences.json.listen_port != qbittorrent_incoming_port
 
 - name: Set "Connection limits" preferences.
   ansible.builtin.uri:
