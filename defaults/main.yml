@@ -54,6 +54,12 @@ qbittorrent_max_active_downloads: 3
 qbittorrent_max_active_uploads: 3
 qbittorrent_max_active_torrents: 5
 
+# Seeding limits
+# Each limit value is only applied when its enable variable is true.
+qbittorrent_enable_ratio_reaches: false
+qbittorrent_enable_seeding_time_reaches: false
+qbittorrent_enable_inactive_seeding_time_reaches: false
+
 # WebUI
 # If qBittorrent will be used with a reverse proxy NEVER set bypass_local_auth to true.
 # Keep the whitelist as narrow as possible.

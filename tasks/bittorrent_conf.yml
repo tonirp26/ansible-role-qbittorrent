@@ -32,3 +32,20 @@
     or qbittorrent_preferences.json.max_active_downloads != qbittorrent_max_active_downloads
     or qbittorrent_preferences.json.max_active_uploads != qbittorrent_max_active_uploads
     or qbittorrent_preferences.json.max_active_torrents != qbittorrent_max_active_torrents
+
+- name: Set "Seeding Limits" preferences.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/app/setPreferences
+    method: POST
+    body_format: form-urlencoded
+    body:
+      json: '{"max_ratio_enabled": "{{ qbittorrent_enable_ratio_reaches }}",
+             "max_seeding_time_enabled": "{{ qbittorrent_enable_seeding_time_reaches }}",
+             "max_inactive_seeding_time_enabled": "{{ qbittorrent_enable_inactive_seeding_time_reaches }}"}'
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  changed_when: true
+  when: >-
+    qbittorrent_preferences.json.max_ratio_enabled and not qbittorrent_enable_ratio_reaches
+    or qbittorrent_preferences.json.max_seeding_time_enabled and not qbittorrent_enable_seeding_time_reaches
+    or qbittorrent_preferences.json.max_inactive_seeding_time_enabled and not qbittorrent_enable_inactive_seeding_time_reaches
