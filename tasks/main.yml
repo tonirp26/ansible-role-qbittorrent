@@ -92,3 +92,6 @@
 
 - name: Configure Web UI preferences.
   ansible.builtin.import_tasks: webui_conf.yml
+
+- name: Configure Categories preferences.
+  ansible.builtin.import_tasks: categories.yml

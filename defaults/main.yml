@@ -69,3 +69,10 @@ qbittorrent_bypass_local_auth: false
 qbittorrent_enable_bypass_auth_whitelist: true
 qbittorrent_bypass_auth_whitelist: ""
 qbittorrent_enable_clickjacking: false
+
+# Categories
+# Categories tell qBittorrent where to place downloads. This is useful when qBittorrent
+# is used along with the Arr applications to automate them.
+# save_path is optional; without it qBittorrent uses its default path for the category.
+# Categories that are not listed here are left untouched for now this can be changed in the future.
+qbittorrent_categories: []
