@@ -1,0 +1,46 @@
+---
+- name: Get the current categories.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/torrents/categories
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+  register: _qbittorrent_categories
+
+- name: Ensure desired categories are present.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/torrents/createCategory
+    method: POST
+    body_format: form-urlencoded
+    body:
+      category: "{{ item.category }}"
+      savePath: "{{ item.save_path | default('') }}"
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+    status_code: [200, 204]
+  changed_when: true
+  loop: "{{ qbittorrent_categories }}"
+  loop_control:
+    label: "{{ item.category }}"
+  when: item.category not in _qbittorrent_categories.json
+
+# Existing torrents in the category are moved to the new path.
+- name: Ensure categories have the desired save path.
+  ansible.builtin.uri:
+    url: http://127.0.0.1:8090/api/v2/torrents/editCategory
+    method: POST
+    body_format: form-urlencoded
+    body:
+      category: "{{ item.category }}"
+      savePath: "{{ item.save_path }}"
+    headers:
+      Cookie: "{{ qbittorrent_api_login.cookies_string }}"
+    status_code: [200, 204]
+  changed_when: true
+  loop: "{{ qbittorrent_categories }}"
+  loop_control:
+    label: "{{ item.category }}"
+  # qBittorrent stores paths without a trailing slash.
+  when:
+    - item.category in _qbittorrent_categories.json
+    - item.save_path is defined
+    - _qbittorrent_categories.json[item.category].savePath != item.save_path | regex_replace('/+$', '')

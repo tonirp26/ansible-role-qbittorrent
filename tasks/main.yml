@@ -1,0 +1,21 @@
+---
+- name: Install qBittorrent.
+  ansible.builtin.import_tasks: install_qbittorrent.yml
+
+- name: Configure Downloads preferences.
+  ansible.builtin.import_tasks: downloads_conf.yml
+
+- name: Configure Connection preferences.
+  ansible.builtin.import_tasks: connection_conf.yml
+
+- name: Configure Speed preferences.
+  ansible.builtin.import_tasks: speed_conf.yml
+
+- name: Configure BitTorrent preferences.
+  ansible.builtin.import_tasks: bittorrent_conf.yml
+
+- name: Configure Web UI preferences.
+  ansible.builtin.import_tasks: webui_conf.yml
+
+- name: Configure Categories preferences.
+  ansible.builtin.import_tasks: categories.yml

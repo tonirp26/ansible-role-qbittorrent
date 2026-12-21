@@ -1,0 +1,78 @@
+---
+# Variables for qBittorrent installation.
+qbittorrent_repository_path: "/opt/qbittorrent/qbittorrent-nox"
+qbittorrent_version: "5.3.1"
+qbittorrent_libtorrent_version: "2.1.3"
+qbittorrent_systemd_template: qbittorrent-nox.service.j2
+
+# Variables that set the admin username and password.
+# The password is given in plain text; the role generates its PBKDF2 hash.
+# It cannot be empty.
+qbittorrent_admin_username: "admin"
+qbittorrent_admin_password: "password"
+
+# Variables for TRaSH configuration
+# The next variables allow you to set the configurations recommended by TRaSH guides
+# BUT this does not mean that the defaults are the recommended ones; some of them could
+# be, but not all.
+qbittorrent_incoming_port: 5000
+# Set to false when something else manages the listening port, e.g. a VPN gateway
+# with a dynamic forwarded port. qbittorrent_incoming_port is then ignored.
+qbittorrent_manage_incoming_port: true
+qbittorrent_save_path: "/data/torrents"
+
+# Connection settings.
+qbittorrent_protocol: 1 # TCP
+qbittorrent_max_connections: 500
+qbittorrent_max_connections_per_torrent: 100
+qbittorrent_max_upload_slots: 8
+qbittorrent_max_upload_slots_per_torrent: 4
+
+# Global rate limits
+# upload and download speed limit in bytes, 0 means unlimited.
+# For a home connection that you use with others, it is best practice to set the upload
+# and download rate to about 70-80% of your maximum upload and download speed.
+qbittorrent_download_limit: 0
+qbittorrent_upload_limit: 0
+
+# Alternative rate limits
+# Upload and download speed limit in bytes, 0 means unlimited.
+# Personal preference is to set the time at night when not using.
+qbittorrent_alternative_download_limit: 0
+qbittorrent_alternative_upload_limit: 0
+qbittorrent_enable_schedule_alternative_limits: false
+qbittorrent_schedule_starting_hour: "08"
+qbittorrent_schedule_starting_min: "00"
+qbittorrent_schedule_ending_hour: "20"
+qbittorrent_schedule_ending_min: "00"
+qbittorrent_scheduler_day: 0 # Every day
+
+# BitTorrent
+# Torrent queueing
+qbittorrent_queueing_enabled: true
+qbittorrent_max_active_downloads: 3
+qbittorrent_max_active_uploads: 3
+qbittorrent_max_active_torrents: 5
+
+# Seeding limits
+# Each limit value is only applied when its enable variable is true.
+qbittorrent_enable_ratio_reaches: false
+qbittorrent_enable_seeding_time_reaches: false
+qbittorrent_enable_inactive_seeding_time_reaches: false
+
+# WebUI
+# If qBittorrent will be used with a reverse proxy NEVER set bypass_local_auth to true.
+# Keep the whitelist as narrow as possible.
+# Clickjacking protection is disabled as suggested by TRaSH guides, since it can cause
+# problems with panels like homarr, heimdall, etc. Enabling it is safer if you don't use them.
+qbittorrent_bypass_local_auth: false
+qbittorrent_enable_bypass_auth_whitelist: true
+qbittorrent_bypass_auth_whitelist: ""
+qbittorrent_enable_clickjacking: false
+
+# Categories
+# Categories tell qBittorrent where to place downloads. This is useful when qBittorrent
+# is used along with the Arr applications to automate them.
+# save_path is optional; without it qBittorrent uses its default path for the category.
+# Categories that are not listed here are left untouched for now this can be changed in the future.
+qbittorrent_categories: []

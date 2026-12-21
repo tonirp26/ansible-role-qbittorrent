@@ -1,0 +1,12 @@
+[Unit]
+Description=qBittorrent client
+After=network.target
+
+[Service]
+Type=simple
+User=qbittorrent
+ExecStart={{ qbittorrent_repository_path }}
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
