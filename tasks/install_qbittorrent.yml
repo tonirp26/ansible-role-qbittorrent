@@ -1,4 +1,10 @@
 ---
+- name: Ensure the admin password is not empty.
+  ansible.builtin.assert:
+    that: qbittorrent_admin_password | string | length > 0
+    fail_msg: "qbittorrent_admin_password cannot be empty."
+    quiet: true
+
 - name: Create qBittorrent system user.
   ansible.builtin.user:
     name: qbittorrent

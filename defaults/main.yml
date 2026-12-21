@@ -7,7 +7,7 @@ qbittorrent_systemd_template: qbittorrent-nox.service.j2
 
 # Variables that set the admin username and password.
 # The password is given in plain text; the role generates its PBKDF2 hash.
-# If left empty, qBittorrent generates a temporary password and writes it to its log.
+# It cannot be empty.
 qbittorrent_admin_username: "admin"
 qbittorrent_admin_password: "password"
 
@@ -63,8 +63,8 @@ qbittorrent_enable_inactive_seeding_time_reaches: false
 # WebUI
 # If qBittorrent will be used with a reverse proxy NEVER set bypass_local_auth to true.
 # Keep the whitelist as narrow as possible.
-# It is recommended not to disable clickjacking protection unless qbittorrent is
-# integrated in a panel like homarr, heimdall, etc.
+# Clickjacking protection is disabled as suggested by TRaSH guides, since it can cause
+# problems with panels like homarr, heimdall, etc. Enabling it is safer if you don't use them.
 qbittorrent_bypass_local_auth: false
 qbittorrent_enable_bypass_auth_whitelist: true
 qbittorrent_bypass_auth_whitelist: ""
