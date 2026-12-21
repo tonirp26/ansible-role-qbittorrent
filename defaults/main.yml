@@ -45,7 +45,7 @@ qbittorrent_schedule_starting_hour: "08"
 qbittorrent_schedule_starting_min: "00"
 qbittorrent_schedule_ending_hour: "20"
 qbittorrent_schedule_ending_min: "00"
-qbittorrent__scheduler_day: 0 # Every day
+qbittorrent_scheduler_day: 0 # Every day
 
 # BitTorrent
 # Torrent queueing
